@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TestSnag Demo — a sample form showcasing every native HTML input type with accessible labels and instructions." />
+  <title>TestSnag Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ink: {
+              50:  '#f8f7ff',
+              100: '#eeeafd',
+              900: '#0b0820',
+              950: '#06041a'
+            }
+          },
+          boxShadow: {
+            pop: '0 25px 50px -12px rgba(76, 29, 149, 0.25), 0 0 0 1px rgba(255,255,255,0.7) inset',
+            chunky: '0 8px 0 0 rgba(124, 58, 237, 0.5), 0 20px 40px -8px rgba(236, 72, 153, 0.4)'
+          },
+          animation: {
+            'blob-slow': 'blob 18s ease-in-out infinite',
+            'blob-mid':  'blob 14s ease-in-out infinite reverse',
+            'gradient-pan': 'gradient-pan 8s ease infinite'
+          },
+          keyframes: {
+            blob: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%':      { transform: 'translate(40px, -30px) scale(1.1)' },
+              '66%':      { transform: 'translate(-30px, 30px) scale(0.95)' }
+            },
+            'gradient-pan': {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%':      { 'background-position': '100% 50%' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :focus-visible {
+      outline: 3px solid #a855f7;
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -60px;
+      background: #6d28d9;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 50;
+      transition: top 0.2s ease-in-out;
+    }
+    .skip-link:focus { top: 1rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+    /* The submit button's animated gradient */
+    .btn-grad {
+      background: linear-gradient(115deg, #7c3aed, #ec4899, #f97316, #ec4899, #7c3aed);
+      background-size: 300% 300%;
+    }
+    /* Bigger, rounder selection */
+    ::selection { background: #fbcfe8; color: #500724; }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden bg-ink-50 font-sans text-ink-900 antialiased">
+
+  <!-- ───────── Decorative gradient blobs (background) ───────── -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-fuchsia-300/60 blur-3xl animate-blob-slow"></div>
+    <div class="absolute top-32 -right-24 h-[460px] w-[460px] rounded-full bg-violet-300/60 blur-3xl animate-blob-mid"></div>
+    <div class="absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-amber-200/60 blur-3xl animate-blob-slow"></div>
+    <div class="absolute top-1/2 left-1/4 h-[300px] w-[300px] rounded-full bg-cyan-200/50 blur-3xl animate-blob-mid"></div>
+  </div>
+
+  <a href="#main-form" class="skip-link">Skip to form</a>
+
+  <!-- ───────── Top bar ───────── -->
+  <header role="banner" class="relative z-10">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
+      <a href="#" class="flex items-center gap-3 group">
+        <div aria-hidden="true" class="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-orange-400 text-white shadow-lg shadow-fuchsia-500/30 ring-1 ring-white/40 transition group-hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-display text-lg font-bold tracking-tight text-ink-900">TestSnag</span>
+          <span class="text-xs font-medium text-violet-700">demo playground</span>
+        </div>
+      </a>
+
+      <span class="hidden items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-xs font-semibold text-violet-700 ring-1 ring-violet-200 backdrop-blur sm:inline-flex">
+        <span aria-hidden="true" class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+        Live demo
+      </span>
+    </div>
+  </header>
+
+  <main id="main-form" class="relative z-10 mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pb-24">
+
+    <!-- ───────── Hero heading ───────── -->
+    <section class="mb-12 text-center sm:mb-16">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-fuchsia-700 ring-1 ring-fuchsia-200 backdrop-blur">
+        <span aria-hidden="true">✦</span> The everything-form
+      </span>
+      <h1 class="mt-5 font-display text-5xl font-bold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl lg:text-7xl">
+        Every input,
+        <span class="block bg-gradient-to-br from-violet-600 via-fuchsia-500 to-orange-500 bg-clip-text text-transparent">
+          one big form.
+        </span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-base text-slate-600 sm:text-lg">
+        A reference form featuring every standard HTML input type.
+        Fields marked <span class="font-semibold text-fuchsia-600">*</span> are required.
+        Submit to view your data.
+      </p>
+    </section>
+
+    <!-- ───────── Form ───────── -->
+    <form id="showcaseForm"
+      class="overflow-hidden rounded-[28px] bg-white/80 shadow-pop ring-1 ring-white/60 backdrop-blur-xl"
+      aria-labelledby="form-heading" novalidate>
+      <h2 id="form-heading" class="sr-only">TestSnag demo input form</h2>
+
+      <!-- ━━━━━━━━━ Section: Text Inputs ━━━━━━━━━ -->
+      <fieldset class="border-b border-slate-200/70 px-6 py-10 sm:px-12 sm:py-12">
+        <legend class="contents">
+          <div class="mb-8 flex items-start gap-4">
+            <div aria-hidden="true" class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-md shadow-violet-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7" /></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-ink-900">Text inputs</h3>
+              <p class="mt-1 text-sm text-slate-600">Common single-line and multi-line text fields.</p>
+            </div>
+          </div>
+        </legend>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+          <div>
+            <label for="text" class="mb-2 block text-sm font-semibold text-ink-900">
+              Full name <span class="text-fuchsia-600" aria-hidden="true">*</span>
+              <span class="sr-only">required</span>
+            </label>
+            <input id="text" name="text" type="text" required autocomplete="name"
+              aria-required="true" aria-describedby="text-hint"
+              placeholder="Jane Doe"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100" />
+            <p id="text-hint" class="mt-1.5 text-xs text-slate-500">Your given name and family name.</p>
+          </div>
+
+          <div>
+            <label for="search" class="mb-2 block text-sm font-semibold text-ink-900">Search</label>
+            <input id="search" name="search" type="search" autocomplete="off"
+              placeholder="Search anything…"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100" />
+          </div>
+
+          <div>
+            <label for="email" class="mb-2 block text-sm font-semibold text-ink-900">
+              Email <span class="text-fuchsia-600" aria-hidden="true">*</span>
+              <span class="sr-only">required</span>
+            </label>
+            <input id="email" name="email" type="email" required autocomplete="email"
+              aria-required="true" aria-describedby="email-hint"
+              placeholder="you@example.com"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100" />
+            <p id="email-hint" class="mt-1.5 text-xs text-slate-500">We'll never share your email.</p>
+          </div>
+
+          <div>
+            <label for="password" class="mb-2 block text-sm font-semibold text-ink-900">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password"
+              aria-describedby="password-hint"
+              placeholder="••••••••"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100" />
+            <p id="password-hint" class="mt-1.5 text-xs text-slate-500">Use at least 8 characters.</p>
+          </div>
+
+          <div>
+            <label for="tel" class="mb-2 block text-sm font-semibold text-ink-900">Telephone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel"
+              placeholder="+1 (555) 123-4567"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100" />
+          </div>
+
+          <div>
+            <label for="url" class="mb-2 block text-sm font-semibold text-ink-900">Website</label>
+            <input id="url" name="url" type="url" autocomplete="url"
+              placeholder="https://example.com"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100" />
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="textarea" class="mb-2 block text-sm font-semibold text-ink-900">Message</label>
+          <textarea id="textarea" name="textarea" rows="4" maxlength="500"
+            aria-describedby="textarea-hint"
+            placeholder="Tell us a story…"
+            class="block w-full resize-y rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-100"></textarea>
+          <p id="textarea-hint" class="mt-1.5 text-xs text-slate-500">Up to 500 characters.</p>
+        </div>
+      </fieldset>
+
+      <!-- ━━━━━━━━━ Section: Numbers ━━━━━━━━━ -->
+      <fieldset class="border-b border-slate-200/70 px-6 py-10 sm:px-12 sm:py-12">
+        <legend class="contents">
+          <div class="mb-8 flex items-start gap-4">
+            <div aria-hidden="true" class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-500 text-white shadow-md shadow-cyan-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h10M7 16h6" /></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-ink-900">Numbers</h3>
+              <p class="mt-1 text-sm text-slate-600">Numeric and range-based input.</p>
+            </div>
+          </div>
+        </legend>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+          <div>
+            <label for="number" class="mb-2 block text-sm font-semibold text-ink-900">Quantity</label>
+            <input id="number" name="number" type="number" min="0" max="100" step="1"
+              inputmode="numeric" placeholder="0–100"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-cyan-500 focus:outline-none focus:ring-4 focus:ring-cyan-100" />
+          </div>
+
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <label for="range" class="block text-sm font-semibold text-ink-900">Volume</label>
+              <output id="rangeOut" for="range" aria-live="polite"
+                class="rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 px-3 py-1 text-sm font-mono font-bold text-white shadow">50</output>
+            </div>
+            <input id="range" name="range" type="range" min="0" max="100" value="50"
+              aria-describedby="range-hint"
+              class="h-3 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-cyan-600" />
+            <p id="range-hint" class="mt-2 text-xs text-slate-500">Drag the slider from 0 to 100.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ━━━━━━━━━ Section: Date & Time ━━━━━━━━━ -->
+      <fieldset class="border-b border-slate-200/70 px-6 py-10 sm:px-12 sm:py-12">
+        <legend class="contents">
+          <div class="mb-8 flex items-start gap-4">
+            <div aria-hidden="true" class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-ink-900">Date &amp; time</h3>
+              <p class="mt-1 text-sm text-slate-600">Calendar and clock-based inputs.</p>
+            </div>
+          </div>
+        </legend>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <label for="date" class="mb-2 block text-sm font-semibold text-ink-900">Date</label>
+            <input id="date" name="date" type="date"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+          </div>
+
+          <div>
+            <label for="time" class="mb-2 block text-sm font-semibold text-ink-900">Time</label>
+            <input id="time" name="time" type="time"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+          </div>
+
+          <div>
+            <label for="datetime-local" class="mb-2 block text-sm font-semibold text-ink-900">Date &amp; time</label>
+            <input id="datetime-local" name="datetime-local" type="datetime-local"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+          </div>
+
+          <div>
+            <label for="month" class="mb-2 block text-sm font-semibold text-ink-900">Month</label>
+            <input id="month" name="month" type="month"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+          </div>
+
+          <div>
+            <label for="week" class="mb-2 block text-sm font-semibold text-ink-900">Week</label>
+            <input id="week" name="week" type="week"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ━━━━━━━━━ Section: Choices ━━━━━━━━━ -->
+      <fieldset class="border-b border-slate-200/70 px-6 py-10 sm:px-12 sm:py-12">
+        <legend class="contents">
+          <div class="mb-8 flex items-start gap-4">
+            <div aria-hidden="true" class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-ink-900">Choices</h3>
+              <p class="mt-1 text-sm text-slate-600">Select, autocomplete, checkboxes and radios.</p>
+            </div>
+          </div>
+        </legend>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+          <div>
+            <label for="select" class="mb-2 block text-sm font-semibold text-ink-900">Favourite fruit</label>
+            <select id="select" name="select"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-100">
+              <option value="">— Choose one —</option>
+              <option value="apple">🍎 Apple</option>
+              <option value="banana">🍌 Banana</option>
+              <option value="cherry">🍒 Cherry</option>
+              <option value="durian">🥭 Durian</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="selectMultiple" class="mb-2 block text-sm font-semibold text-ink-900">Favourite colours</label>
+            <select id="selectMultiple" name="selectMultiple" multiple size="4"
+              aria-describedby="multi-hint"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-2 text-base text-ink-900 shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-100">
+              <option value="red">Red</option>
+              <option value="green">Green</option>
+              <option value="blue">Blue</option>
+              <option value="yellow">Yellow</option>
+            </select>
+            <p id="multi-hint" class="mt-1.5 text-xs text-slate-500">Hold <kbd class="rounded border border-slate-300 bg-white px-1.5 text-[10px] font-mono">Ctrl</kbd> / <kbd class="rounded border border-slate-300 bg-white px-1.5 text-[10px] font-mono">⌘</kbd> to select multiple.</p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="datalistInput" class="mb-2 block text-sm font-semibold text-ink-900">Browser</label>
+            <input id="datalistInput" name="datalistInput" list="browsers" autocomplete="off"
+              aria-describedby="datalist-hint"
+              placeholder="Start typing a browser…"
+              class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-base text-ink-900 placeholder:text-slate-400 shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-100" />
+            <datalist id="browsers">
+              <option value="Chrome"></option>
+              <option value="Firefox"></option>
+              <option value="Safari"></option>
+              <option value="Edge"></option>
+              <option value="Opera"></option>
+            </datalist>
+            <p id="datalist-hint" class="mt-1.5 text-xs text-slate-500">Suggestions appear as you type.</p>
+          </div>
+        </div>
+
+        <!-- Checkboxes group -->
+        <fieldset class="mt-8">
+          <legend class="mb-3 text-sm font-semibold text-ink-900">Hobbies</legend>
+          <div role="group" aria-describedby="hobbies-hint" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="checkbox" name="hobbies" value="reading" class="h-5 w-5 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+              <span class="text-ink-900">📚 Reading</span>
+            </label>
+            <label class="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="checkbox" name="hobbies" value="coding" class="h-5 w-5 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+              <span class="text-ink-900">💻 Coding</span>
+            </label>
+            <label class="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="checkbox" name="hobbies" value="hiking" class="h-5 w-5 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+              <span class="text-ink-900">🥾 Hiking</span>
+            </label>
+            <label class="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50">
+              <input type="checkbox" name="hobbies" value="gaming" class="h-5 w-5 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+              <span class="text-ink-900">🎮 Gaming</span>
+            </label>
+          </div>
+          <p id="hobbies-hint" class="mt-2 text-xs text-slate-500">Select all that apply.</p>
+        </fieldset>
+
+        <!-- Radio group -->
+        <fieldset class="mt-8">
+          <legend class="mb-3 text-sm font-semibold text-ink-900">Plan</legend>
+          <div role="radiogroup" aria-describedby="plan-hint" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <label class="group cursor-pointer rounded-xl border-2 border-slate-200 bg-white p-4 transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 has-[:checked]:shadow-md">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="plan" value="free" class="h-5 w-5 border-slate-300 text-amber-600 focus:ring-amber-500" />
+                <span class="text-base font-semibold text-ink-900">Free</span>
+              </div>
+              <p class="mt-2 pl-8 text-xs text-slate-500">Get started, $0/mo.</p>
+            </label>
+            <label class="group cursor-pointer rounded-xl border-2 border-slate-200 bg-white p-4 transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 has-[:checked]:shadow-md">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="plan" value="pro" class="h-5 w-5 border-slate-300 text-amber-600 focus:ring-amber-500" />
+                <span class="text-base font-semibold text-ink-900">Pro</span>
+              </div>
+              <p class="mt-2 pl-8 text-xs text-slate-500">For teams, $19/mo.</p>
+            </label>
+            <label class="group cursor-pointer rounded-xl border-2 border-slate-200 bg-white p-4 transition hover:border-amber-300 hover:bg-amber-50 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 has-[:checked]:shadow-md">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="plan" value="enterprise" class="h-5 w-5 border-slate-300 text-amber-600 focus:ring-amber-500" />
+                <span class="text-base font-semibold text-ink-900">Enterprise</span>
+              </div>
+              <p class="mt-2 pl-8 text-xs text-slate-500">Custom pricing.</p>
+            </label>
+          </div>
+          <p id="plan-hint" class="mt-2 text-xs text-slate-500">Choose one option.</p>
+        </fieldset>
+      </fieldset>
+
+      <!-- ━━━━━━━━━ Section: Specials ━━━━━━━━━ -->
+      <fieldset class="border-b border-slate-200/70 px-6 py-10 sm:px-12 sm:py-12">
+        <legend class="contents">
+          <div class="mb-8 flex items-start gap-4">
+            <div aria-hidden="true" class="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold text-ink-900">Specials</h3>
+              <p class="mt-1 text-sm text-slate-600">Colour pickers, file uploads and hidden state.</p>
+            </div>
+          </div>
+        </legend>
+
+        <div class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+          <div>
+            <label for="color" class="mb-2 block text-sm font-semibold text-ink-900">Theme colour</label>
+            <input id="color" name="color" type="color" value="#a855f7"
+              aria-describedby="color-hint"
+              class="h-14 w-full cursor-pointer rounded-xl border-2 border-slate-200 bg-white p-1.5 shadow-sm" />
+            <p id="color-hint" class="mt-1.5 text-xs text-slate-500">Pick a hex colour.</p>
+          </div>
+
+          <div>
+            <label for="file" class="mb-2 block text-sm font-semibold text-ink-900">Attachment</label>
+            <input id="file" name="file" type="file"
+              aria-describedby="file-hint"
+              class="block w-full cursor-pointer rounded-xl border-2 border-slate-200 bg-white text-sm text-slate-700 shadow-sm file:mr-4 file:cursor-pointer file:rounded-l-[10px] file:border-0 file:bg-gradient-to-br file:from-pink-500 file:to-rose-500 file:px-4 file:py-3.5 file:text-sm file:font-semibold file:text-white hover:file:brightness-110" />
+            <p id="file-hint" class="mt-1.5 text-xs text-slate-500">Any file type. Filename only is shown.</p>
+          </div>
+        </div>
+
+        <!-- Hidden field — invisible but submitted -->
+        <input type="hidden" name="hidden" value="hidden-value-42" />
+      </fieldset>
+
+      <!-- ━━━━━━━━━ Consent ━━━━━━━━━ -->
+      <fieldset class="px-6 pt-10 sm:px-12 sm:pt-12">
+        <legend class="sr-only">Consent</legend>
+        <label class="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-4 text-sm transition hover:bg-slate-100 has-[:checked]:border-violet-500 has-[:checked]:bg-violet-50">
+          <input type="checkbox" name="agree" value="yes" required aria-required="true"
+            class="mt-0.5 h-5 w-5 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />
+          <span class="text-slate-700">
+            I agree to the <a href="#" class="font-semibold text-violet-700 underline decoration-2 underline-offset-2 hover:text-violet-900">terms &amp; conditions</a>.
+            <span class="text-fuchsia-600" aria-hidden="true">*</span>
+            <span class="sr-only">required</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <!-- ━━━━━━━━━ Actions ━━━━━━━━━ -->
+      <div class="flex flex-col-reverse gap-3 px-6 pb-10 pt-8 sm:flex-row sm:items-center sm:justify-between sm:px-12 sm:pb-12">
+        <button type="reset"
+          class="inline-flex items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-200">
+          Reset form
+        </button>
+        <button type="submit"
+          class="btn-grad inline-flex animate-gradient-pan items-center justify-center gap-2 rounded-xl px-8 py-3.5 text-base font-bold text-white shadow-chunky transition hover:scale-[1.02] hover:brightness-110 active:translate-y-0.5 active:shadow-[0_3px_0_0_rgba(124,58,237,0.5),0_10px_20px_-8px_rgba(236,72,153,0.4)] focus:outline-none focus-visible:ring-4 focus-visible:ring-fuchsia-300">
+          Submit form
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <footer role="contentinfo" class="mt-10 text-center text-xs text-slate-500">
+      TestSnag Demo · Built with Tailwind CSS · <span class="text-fuchsia-600">♥</span>
+    </footer>
+  </main>
+
+  <script>
+    // Live range output (announced via aria-live="polite")
+    const range = document.getElementById('range');
+    const rangeOut = document.getElementById('rangeOut');
+    range.addEventListener('input', () => { rangeOut.value = range.value; });
+
+    // Intercept submit → serialize → store → redirect
+    const form = document.getElementById('showcaseForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const fd = new FormData(form);
+      const data = {};
+
+      for (const [key, value] of fd.entries()) {
+        let serialized;
+        if (value instanceof File) {
+          serialized = value.name
+            ? { __file: true, name: value.name, size: value.size, type: value.type }
+            : { __file: true, name: '(none)', size: 0, type: '' };
+        } else {
+          serialized = value;
+        }
+        if (data[key] === undefined) {
+          data[key] = serialized;
+        } else if (Array.isArray(data[key])) {
+          data[key].push(serialized);
+        } else {
+          data[key] = [data[key], serialized];
+        }
+      }
+
+      sessionStorage.setItem('formSubmission', JSON.stringify(data));
+      window.location.href = 'result.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "text": "Jane Doe",
+  "search": "tailwind forms",
+  "email": "jane.doe@example.com",
+  "password": "hunter2hunter2",
+  "tel": "+1 (555) 123-4567",
+  "url": "https://example.com",
+  "textarea": "Hello! This is a sample message submitted through the TestSnag demo form. It can span multiple lines and include any text up to 500 characters.",
+  "number": "42",
+  "range": "75",
+  "date": "2026-05-18",
+  "time": "14:30",
+  "datetime-local": "2026-05-18T14:30",
+  "month": "2026-05",
+  "week": "2026-W20",
+  "select": "cherry",
+  "selectMultiple": ["red", "blue"],
+  "datalistInput": "Firefox",
+  "hobbies": ["reading", "coding", "hiking"],
+  "plan": "pro",
+  "color": "#a855f7",
+  "file": {
+    "__file": true,
+    "name": "report.pdf",
+    "size": 248576,
+    "type": "application/pdf"
+  },
+  "hidden": "hidden-value-42",
+  "agree": "yes"
+}
